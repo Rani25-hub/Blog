@@ -1,37 +1,37 @@
-NOCTRA - Intermediate Level Blog Website
+# NOCTRA — repaired frontend project
 
-Files:
-- index.html: page structure and forms
-- style.css: colours, layout and responsive design
-- script.js: sample blogs, search, category filters, reading dialog, new blog form and dark mode
+## Run with VS Code Live Server
+1. Extract `NOCTRA_fixed_project.zip`.
+2. Open the extracted `NOCTRA` folder in VS Code.
+3. Install the **Live Server** extension if it is not already installed.
+4. Right-click `index.html` and choose **Open with Live Server**.
 
-How to run:
-1. Extract this ZIP file.
-2. Open the folder in VS Code.
-3. Open index.html using Live Server, or open the file in a browser.
+No Node.js, Express, backend, or database is required for this static frontend demo.
 
-Features:
-- Home page with a welcome section
-- Blog cards with story thumbnails
-- Search blogs by title, summary or author
-- Filter blogs by category
-- Read a blog in a popup window
-- Add a new blog using the form
-- Save user-created blogs in localStorage
-- Switch between light and dark mode
-- Responsive layout for smaller screens
+## Repairs in this update
+- Fixed a fatal JavaScript startup error caused by an undefined `upiUri` variable. That error stopped the rest of the website's event listeners from being registered.
+- Made the announcement close control safe when the optional element is absent.
+- Added delegated story-card click handling, so clicking anywhere on a story card opens the article, including stories added later through **Write a Blog**.
+- Included author information in article search.
+- Added oldest-first and most-liked sorting options.
+- Made **Load more stories** reveal the next set of matching cards instead of only showing a toast.
+- Kept the existing NOCTRA layout, styles, and vanilla HTML/CSS/JavaScript structure.
 
-Important:
-This is a frontend college project. Blogs created by a user are saved only in the same browser using localStorage. They are not uploaded to a server and cannot be seen on another device. Login, online accounts and payments are not included.
+## Local demo limitations
+Profiles, published stories, drafts, bookmarks, likes, comments, and reading history are browser-local demonstration data stored in `localStorage`. They do not sync across devices and are not secure authentication. Payment controls are demonstrations only; they do not verify or receive payments.
 
-Suggested team division:
-- HTML member: page structure, navigation, blog form and reading popup
-- CSS member: colours, spacing, cards, layout and responsive design
-- JavaScript member: search, category filters, publishing blogs and localStorage
-- Presentation member: explain the project, demonstrate the features and explain its limitations
+## Quick verification
+- `script.js` passes `node --check` (JavaScript syntax validation).
+- ZIP archive integrity was checked.
+- Article opening is wired through a delegated click handler for both original and dynamically added story cards.
 
-Before presenting:
-- Read the code together and make sure every team member understands their part.
-- Change the sample blog text or add your own original posts.
-- Be ready to explain what HTML, CSS, JavaScript and localStorage do.
--
+A complete interactive browser test across all screen sizes has not been run in this environment. Please check the site in Live Server before presenting it as fully tested.
+
+
+## Additional editorial stories
+Six new fully readable sample articles have been added to the Latest stories section: The quiet power of a morning routine; Why reading still matters in a fast world; Clean energy and the next great transition; A beginner's guide to looking at the stars; Learning to think clearly in the age of AI; and Photography: finding stories in ordinary places. They are included in search, category filtering, sorting, bookmarks, reading history, and the Load more stories list.
+
+
+Story update: 8 additional original editorial demo stories were added. Story image numbering is recalculated from the live story order so it remains sequential after sorting and filtering.
+
+Latest update: added 8 original editorial stories, clean sequential story numbering, and working external Instagram, YouTube, and LinkedIn footer links. Instagram opens the supplied profile; YouTube and LinkedIn open their main websites.

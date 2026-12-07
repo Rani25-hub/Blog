@@ -1,195 +1,2303 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NOCTRA | Stories and Ideas</title>
+    <meta name="theme-color" content="#090a0d" />
+    <meta
+      name="description"
+      content="NOCTRA — thoughtful stories for curious minds."
+    />
+    <title>NOCTRA — Ideas for a better tomorrow</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <header class="header">
-      <a class="logo" href="#">NOCTRA<span>.</span></a>
-      <nav>
-        <a href="#home">Home</a>
-        <a href="#stories">Stories</a>
-        <a href="#categories">Categories</a>
-        <a href="#about">About</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="announcement-bar">
+      <span class="announcement-dot"></span>
+      <span>THE NOCTRA EDIT — Ideas worth your attention</span>
+      <a href="#newsletter"
+        >Get the weekly letter <span aria-hidden="true">↗</span></a
+      >
+      <button
+        class="icon-button announcement-close"
+        aria-label="Dismiss announcement"
+      >
+        ×
+      </button>
+    </div>
+
+    <header class="site-header">
+      <button
+        class="icon-button mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        <span class="hamburger"></span>
+      </button>
+      <a class="wordmark" href="#" aria-label="NOCTRA home"
+        >NOCTRA<span class="wordmark-dot">.</span></a
+      >
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#latest">Explore</a>
+        <a class="nav-link" href="#categories">Categories</a>
+        <a class="nav-link" href="#membership">Membership</a>
+        <a class="nav-link" href="#about">About</a>
       </nav>
-      <div class="header-buttons">
-        <button id="theme-button" class="small-button" type="button">
-          Dark mode
+      <div class="header-actions">
+        <button
+          class="icon-button mobile-search-toggle"
+          id="mobile-search-toggle"
+          type="button"
+          aria-label="Open search"
+        >
+          ⌕
         </button>
-        <button id="write-button" class="primary-button" type="button">
-          Write a blog
+        <label class="search-control" for="site-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <input
+            id="site-search"
+            type="search"
+            placeholder="Search stories..."
+            autocomplete="off"
+          />
+          <kbd>⌘ K</kbd>
+        </label>
+        <button
+          class="button button-outline write-blog-trigger"
+          id="open-blog-editor"
+          type="button"
+        >
+          Write a blog +
         </button>
+        <button
+          class="icon-button theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light mode"
+          title="Switch theme"
+        >
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+            ></path>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.7 8.7 0 1 0 20.5 15.5Z"
+            ></path>
+          </svg>
+        </button>
+        <button
+          class="icon-button"
+          id="open-bookmarks"
+          aria-label="Open reading list"
+          title="Reading list"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"
+            ></path>
+          </svg>
+          <span class="count-bubble" id="bookmark-count">0</span>
+        </button>
+        <button
+          class="profile-button"
+          id="profile-toggle"
+          aria-expanded="false"
+        >
+          <span class="avatar">N</span><span class="profile-label">Account</span
+          ><span class="chevron">⌄</span>
+        </button>
+        <div class="profile-menu hidden" id="profile-menu">
+          <div class="profile-menu-head">
+            <span class="avatar large">N</span>
+            <div>
+              <strong id="profile-name">Guest reader</strong
+              ><small id="profile-email">Sign in to personalise</small>
+            </div>
+          </div>
+          <div class="member-pill" id="member-pill">FREE READER</div>
+          <button class="menu-row" id="profile-action">
+            Sign in / create account <span>↗</span>
+          </button>
+          <button class="menu-row" id="profile-reading-list">
+            Reading list <span>→</span>
+          </button>
+          <p class="last-login" id="last-login">Last login: Not signed in</p>
+          <button class="menu-row signout-row hidden" id="signout-button">
+            Sign out <span>↗</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-text">
-          <p class="eyebrow">WELCOME TO NOCTRA</p>
-          <h1>Ideas worth<br /><span>sharing.</span></h1>
-          <p class="hero-description">
-            A place to read, explore and share thoughts about technology,
-            science, culture and everyday life.
-          </p>
-          <a class="primary-button hero-link" href="#stories"
-            >Explore stories</a
+    <div class="page-shell" id="home">
+      <aside class="left-rail" aria-label="Explore topics">
+        <div class="rail-heading">YOUR SPACE</div>
+        <a class="rail-link active" href="#home"><span>⌂</span> Home</a>
+        <a class="rail-link" href="#latest"><span>⌕</span> Explore stories</a>
+        <a class="rail-link" href="#categories"><span>◫</span> Categories</a>
+        <button class="rail-link rail-button" id="rail-bookmarks">
+          <span>♧</span> Reading list
+          <span class="rail-count" id="rail-bookmark-count">0</span>
+        </button>
+        <a class="rail-link" href="#membership"
+          ><span>✧</span> NOCTRA Plus <span class="tiny-pro">PLUS</span></a
+        >
+        <div class="rail-divider"></div>
+        <div class="rail-heading">TOPICS</div>
+        <button class="topic-link active" data-category="All">
+          <span class="topic-dot"></span> All stories
+        </button>
+        <button class="topic-link" data-category="Technology">
+          <span class="topic-dot"></span> Technology <span>12</span>
+        </button>
+        <button class="topic-link" data-category="AI">
+          <span class="topic-dot"></span> AI & Future <span>08</span>
+        </button>
+        <button class="topic-link" data-category="Science">
+          <span class="topic-dot"></span> Science <span>07</span>
+        </button>
+        <button class="topic-link" data-category="Culture">
+          <span class="topic-dot"></span> Culture <span>09</span>
+        </button>
+        <button class="topic-link" data-category="Lifestyle">
+          <span class="topic-dot"></span> Lifestyle <span>05</span>
+        </button>
+        <div class="rail-quote">
+          <span>“</span>
+          <p>A better tomorrow starts with better questions.</p>
+          <small>THE NOCTRA NOTE</small>
+        </div>
+      </aside>
+
+      <main id="main" class="main-content">
+        <section class="hero-carousel" aria-label="Featured stories">
+          <div class="hero-slide active" data-slide="0">
+            <img
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85"
+              alt="Layered mountain peaks in soft mist"
+            />
+            <div class="hero-scrim"></div>
+            <div class="hero-content">
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span> THE COVER STORY
+                <span class="issue-tag">VOL. 01 / 2026</span>
+              </div>
+              <h1>The art of<br /><em>living slowly.</em></h1>
+              <p>
+                In a world that never stops, making space to think may be the
+                most radical choice of all.
+              </p>
+              <div class="hero-meta">
+                <span class="mini-avatar">N</span> By The NOCTRA Editors
+                <span class="meta-separator">·</span> 6 min read
+              </div>
+              <button
+                class="button button-light"
+                data-open-article="slow-living"
+              >
+                Read the story <span>↗</span>
+              </button>
+            </div>
+            <div class="slide-caption">
+              01 <span>/</span> 03 <span class="caption-rule"></span> THE QUIET
+              ISSUE
+            </div>
+          </div>
+          <div class="hero-slide" data-slide="1">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85"
+              alt="Computer circuit board in dramatic lighting"
+            />
+            <div class="hero-scrim"></div>
+            <div class="hero-content">
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span> FUTURE / TECHNOLOGY
+                <span class="issue-tag">FIELD NOTES</span>
+              </div>
+              <h1>Tomorrow is<br /><em>being rewritten.</em></h1>
+              <p>
+                Inside the ideas, tools, and tiny breakthroughs reshaping the
+                way we live.
+              </p>
+              <div class="hero-meta">
+                <span class="mini-avatar">N</span> By Jamie Carter
+                <span class="meta-separator">·</span> 8 min read
+              </div>
+              <button
+                class="button button-light"
+                data-open-article="future-tech"
+              >
+                Explore the future <span>↗</span>
+              </button>
+            </div>
+            <div class="slide-caption">
+              02 <span>/</span> 03 <span class="caption-rule"></span> THE NEXT
+              CHAPTER
+            </div>
+          </div>
+          <div class="hero-slide" data-slide="2">
+            <img
+              src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85"
+              alt="Night sky full of stars above mountains"
+            />
+            <div class="hero-scrim"></div>
+            <div class="hero-content">
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span> SCIENCE / WONDER
+                <span class="issue-tag">LOOK CLOSER</span>
+              </div>
+              <h1>Stay curious.<br /><em>Look closer.</em></h1>
+              <p>
+                Big questions, unexpected discoveries, and the beautiful mystery
+                of being here.
+              </p>
+              <div class="hero-meta">
+                <span class="mini-avatar">N</span> By Morgan Lee
+                <span class="meta-separator">·</span> 5 min read
+              </div>
+              <button
+                class="button button-light"
+                data-open-article="stay-curious"
+              >
+                Discover more <span>↗</span>
+              </button>
+            </div>
+            <div class="slide-caption">
+              03 <span>/</span> 03 <span class="caption-rule"></span> A WORLD OF
+              WONDER
+            </div>
+          </div>
+          <div class="hero-controls">
+            <button
+              class="carousel-arrow"
+              id="hero-prev"
+              aria-label="Previous featured story"
+            >
+              ←
+            </button>
+            <div class="carousel-dots" aria-label="Choose featured story">
+              <button
+                class="carousel-dot active"
+                data-go-slide="0"
+                aria-label="Show story 1"
+              ></button>
+              <button
+                class="carousel-dot"
+                data-go-slide="1"
+                aria-label="Show story 2"
+              ></button>
+              <button
+                class="carousel-dot"
+                data-go-slide="2"
+                aria-label="Show story 3"
+              ></button>
+            </div>
+            <button
+              class="carousel-arrow"
+              id="hero-next"
+              aria-label="Next featured story"
+            >
+              →
+            </button>
+            <button
+              class="carousel-play"
+              id="carousel-play"
+              aria-label="Pause carousel"
+            >
+              Ⅱ
+            </button>
+          </div>
+        </section>
+
+        <div class="welcome-strip">
+          <div>
+            <span class="status-dot"></span> A publication for curious minds
+          </div>
+          <p>Thoughtful stories. No unnecessary noise.</p>
+          <a href="#about">Our point of view <span>↗</span></a>
+        </div>
+
+        <section class="category-section" id="categories">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">FIND YOUR NEXT READ</span>
+              <h2>Explore by interest</h2>
+            </div>
+            <span class="section-side-note">A WORLD OF PERSPECTIVES</span>
+          </div>
+          <div class="category-scroller">
+            <button class="category-card active" data-category="All">
+              <span class="category-symbol">✳</span><strong>Everything</strong
+              ><small>All perspectives</small>
+            </button>
+            <button class="category-card" data-category="Technology">
+              <span class="category-symbol">⌘</span><strong>Technology</strong
+              ><small>What comes next</small>
+            </button>
+            <button class="category-card" data-category="AI">
+              <span class="category-symbol">◉</span><strong>AI & Future</strong
+              ><small>Beyond the now</small>
+            </button>
+            <button class="category-card" data-category="Science">
+              <span class="category-symbol">✧</span><strong>Science</strong
+              ><small>Stay curious</small>
+            </button>
+            <button class="category-card" data-category="Culture">
+              <span class="category-symbol">▧</span><strong>Culture</strong
+              ><small>People & ideas</small>
+            </button>
+            <button class="category-card" data-category="Lifestyle">
+              <span class="category-symbol">◌</span><strong>Lifestyle</strong
+              ><small>Live thoughtfully</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="articles-section" id="latest">
+          <div class="section-heading articles-heading">
+            <div>
+              <span class="section-kicker">FRESH PERSPECTIVES</span>
+              <h2>
+                Latest stories
+                <span class="heading-count" id="results-count">28</span>
+              </h2>
+            </div>
+            <div class="article-tools">
+              <label class="sort-label" for="sort-select">Sort by</label
+              ><select id="sort-select">
+                <option value="featured">Featured</option>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="popular">Most popular</option>
+                <option value="liked">Most liked</option></select
+              ><button
+                class="view-toggle active"
+                data-view="grid"
+                aria-label="Grid view"
+              >
+                ▦</button
+              ><button
+                class="view-toggle"
+                data-view="list"
+                aria-label="List view"
+              >
+                ☷
+              </button>
+            </div>
+          </div>
+          <div class="active-filter-row">
+            <span id="active-filter-label">Showing all stories</span
+            ><button id="clear-filters" class="text-button hidden">
+              Clear filters ×
+            </button>
+          </div>
+          <div class="article-grid" id="article-grid">
+            <article
+              class="article-card"
+              data-category="Technology"
+              data-title="The next era of cities smart green human"
+              data-popularity="96"
+              data-date="2026-10-12"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80"
+                  alt="Modern city skyline at dusk"
+                  loading="lazy"
+                /><span class="image-index">01 / FIELD NOTES</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="city-future"
+                  aria-label="Bookmark The next era of cities"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>TECHNOLOGY</span><span>6 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="city-future"
+                  >
+                    The next era of cities: smart, green, human
+                  </button>
+                </h3>
+                <p>
+                  How technology and sustainability can help our cities feel
+                  more human.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">J</span> Jamie Carter</span
+                  ><span>Oct 12</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="AI"
+              data-title="Will AI replace human creativity"
+              data-popularity="91"
+              data-date="2026-10-10"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80"
+                  alt="Abstract artificial intelligence visual"
+                  loading="lazy"
+                /><span class="image-index">02 / PERSPECTIVES</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="ai-creativity"
+                  aria-label="Bookmark Will AI replace human creativity"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>AI & FUTURE</span><span>7 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="ai-creativity"
+                  >
+                    Will AI replace human creativity?
+                  </button>
+                </h3>
+                <p>
+                  Exploring the line between machine-generated work and human
+                  imagination.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">S</span> Sam Lee</span
+                  ><span>Oct 10</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Lifestyle"
+              data-title="The power of digital minimalism"
+              data-popularity="88"
+              data-date="2026-10-08"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80"
+                  alt="Quiet mountain lake and distant peaks"
+                  loading="lazy"
+                /><span class="image-index">03 / SLOW LIVING</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="digital-minimalism"
+                  aria-label="Bookmark The power of digital minimalism"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>LIFESTYLE</span><span>5 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="digital-minimalism"
+                  >
+                    The power of digital minimalism
+                  </button>
+                </h3>
+                <p>
+                  Less screen time, more presence. A calmer relationship with
+                  technology.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">P</span> Priya Sharma</span
+                  ><span>Oct 08</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Culture"
+              data-title="The mind behind great design"
+              data-popularity="79"
+              data-date="2026-10-06"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
+                  alt="Creative studio workspace"
+                  loading="lazy"
+                /><span class="image-index">04 / CREATIVE MINDS</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="great-design"
+                  aria-label="Bookmark The mind behind great design"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>CULTURE</span><span>4 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="great-design"
+                  >
+                    The mind behind great design
+                  </button>
+                </h3>
+                <p>
+                  Inside the creative process of people who shape how the world
+                  feels.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">T</span> Taylor Reed</span
+                  ><span>Oct 06</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Science"
+              data-title="What the ocean knows"
+              data-popularity="83"
+              data-date="2026-10-03"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80"
+                  alt="Deep blue ocean waves"
+                  loading="lazy"
+                /><span class="image-index">05 / THE NATURAL WORLD</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="ocean-knows"
+                  aria-label="Bookmark What the ocean knows"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>SCIENCE</span><span>8 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="ocean-knows"
+                  >
+                    What the ocean knows
+                  </button>
+                </h3>
+                <p>
+                  New discoveries are changing how we understand our blue
+                  planet.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">M</span> Morgan Lee</span
+                  ><span>Oct 03</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Technology"
+              data-title="A more intentional internet"
+              data-popularity="74"
+              data-date="2026-09-28"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+                  alt="Laptop on a desk"
+                  loading="lazy"
+                /><span class="image-index">06 / DIGITAL LIFE</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="intentional-internet"
+                  aria-label="Bookmark A more intentional internet"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>TECHNOLOGY</span><span>6 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="intentional-internet"
+                  >
+                    A more intentional internet
+                  </button>
+                </h3>
+                <p>
+                  Can we build online spaces that give our attention back to us?
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">A</span> Alex Morgan</span
+                  ><span>Sep 28</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Lifestyle"
+              data-title="The quiet power of a morning routine"
+              data-popularity="72"
+              data-date="2026-11-24"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80"
+                  alt="Sunlight falling across a calm indoor space"
+                  loading="lazy"
+                /><span class="image-index">07 / EVERYDAY RITUALS</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="morning-routine"
+                  aria-label="Bookmark The quiet power of a morning routine"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>LIFESTYLE</span><span>5 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="morning-routine"
+                  >
+                    The quiet power of a morning routine
+                  </button>
+                </h3>
+                <p>
+                  Small, repeatable habits can make the beginning of a day feel
+                  more intentional.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">N</span> Nora Williams</span
+                  ><span>Nov 24</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Culture"
+              data-title="Why reading still matters in a fast world"
+              data-popularity="86"
+              data-date="2026-11-20"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80"
+                  alt="Quiet library lined with books"
+                  loading="lazy"
+                /><span class="image-index">08 / CULTURE NOTES</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="reading-matters"
+                  aria-label="Bookmark Why reading still matters in a fast world"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>CULTURE</span><span>6 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="reading-matters"
+                  >
+                    Why reading still matters in a fast world
+                  </button>
+                </h3>
+                <p>
+                  Books invite us to slow down, follow an idea and build a
+                  deeper point of view.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">E</span> Ethan Brooks</span
+                  ><span>Nov 20</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Technology"
+              data-title="Clean energy and the next great transition"
+              data-popularity="89"
+              data-date="2026-11-16"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
+                  alt="Solar panels under a bright sky"
+                  loading="lazy"
+                /><span class="image-index">09 / TOMORROW, TODAY</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="clean-energy"
+                  aria-label="Bookmark Clean energy and the next great transition"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>TECHNOLOGY</span><span>7 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="clean-energy"
+                  >
+                    Clean energy and the next great transition
+                  </button>
+                </h3>
+                <p>
+                  Solar, wind and smarter grids are changing how communities
+                  think about power.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">R</span> Riley Chen</span
+                  ><span>Nov 16</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Science"
+              data-title="A beginner's guide to looking at the stars"
+              data-popularity="93"
+              data-date="2026-11-12"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80"
+                  alt="Stars and distant galaxies in space"
+                  loading="lazy"
+                /><span class="image-index">10 / THE NIGHT SKY</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="looking-at-stars"
+                  aria-label="Bookmark A beginner's guide to looking at the stars"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>SCIENCE</span><span>5 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="looking-at-stars"
+                  >
+                    A beginner's guide to looking at the stars
+                  </button>
+                </h3>
+                <p>
+                  You do not need a telescope to begin noticing patterns in the
+                  night sky.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">M</span> Maya Patel</span
+                  ><span>Nov 12</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="AI"
+              data-title="Learning to think clearly in the age of AI"
+              data-popularity="95"
+              data-date="2026-11-08"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
+                  alt="Earth at night with connected lights"
+                  loading="lazy"
+                /><span class="image-index">11 / DIGITAL THINKING</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="think-clearly-ai"
+                  aria-label="Bookmark Learning to think clearly in the age of AI"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>AI & FUTURE</span><span>6 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="think-clearly-ai"
+                  >
+                    Learning to think clearly in the age of AI
+                  </button>
+                </h3>
+                <p>
+                  Good questions, source-checking and independent judgement
+                  matter more than ever.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">D</span> Daniel Kim</span
+                  ><span>Nov 08</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Culture"
+              data-title="Photography: finding stories in ordinary places"
+              data-popularity="78"
+              data-date="2026-11-02"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=80"
+                  alt="Camera ready to capture a photograph"
+                  loading="lazy"
+                /><span class="image-index">12 / CREATIVE PRACTICE</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="ordinary-photography"
+                  aria-label="Bookmark Photography: finding stories in ordinary places"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>CULTURE</span><span>4 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="ordinary-photography"
+                  >
+                    Photography: finding stories in ordinary places
+                  </button>
+                </h3>
+                <p>
+                  A camera can help us notice light, detail and moments we
+                  usually walk past.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">A</span> Ava Morgan</span
+                  ><span>Nov 02</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Lifestyle"
+              data-title="The small urban gardens changing city life"
+              data-popularity="93"
+              data-date="2026-10-28"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80"
+                  alt=""
+                  loading="lazy"
+                /><span class="image-index">NOCTRA JOURNAL</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="small-urban-gardens"
+                  aria-label="Bookmark The small urban gardens changing city life"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>LIFESTYLE</span><span>5 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="small-urban-gardens"
+                  >
+                    The small urban gardens changing city life
+                  </button>
+                </h3>
+                <p>
+                  A balcony, a rooftop or an unused corner can become a pocket
+                  of green.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">N</span> Nora Williams</span
+                  ><span>10-28</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Culture"
+              data-title="The sound of silence: why quiet spaces matter"
+              data-popularity="84"
+              data-date="2026-10-24"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80"
+                  alt=""
+                  loading="lazy"
+                /><span class="image-index">NOCTRA JOURNAL</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="sound-of-silence"
+                  aria-label="Bookmark The sound of silence: why quiet spaces matter"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>CULTURE</span><span>4 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="sound-of-silence"
+                  >
+                    The sound of silence: why quiet spaces matter
+                  </button>
+                </h3>
+                <p>Quiet is not empty; it gives thoughts room to settle.</p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">E</span> Ethan Brooks</span
+                  ><span>10-24</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Technology"
+              data-title="Rethinking the future of public transport"
+              data-popularity="91"
+              data-date="2026-10-20"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80"
+                  alt=""
+                  loading="lazy"
+                /><span class="image-index">NOCTRA JOURNAL</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="future-of-public-transport"
+                  aria-label="Bookmark Rethinking the future of public transport"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>TECHNOLOGY</span><span>6 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="future-of-public-transport"
+                  >
+                    Rethinking the future of public transport
+                  </button>
+                </h3>
+                <p>
+                  Reliable public transport can make cities more accessible and
+                  less congested.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">R</span> Riley Chen</span
+                  ><span>10-20</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Culture"
+              data-title="Learning through mistakes, one attempt at a time"
+              data-popularity="88"
+              data-date="2026-10-16"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1453738773917-9c3eff1db985?auto=format&fit=crop&w=900&q=80"
+                  alt=""
+                  loading="lazy"
+                /><span class="image-index">NOCTRA JOURNAL</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="learning-through-mistakes"
+                  aria-label="Bookmark Learning through mistakes, one attempt at a time"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>CULTURE</span><span>5 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="learning-through-mistakes"
+                  >
+                    Learning through mistakes, one attempt at a time
+                  </button>
+                </h3>
+                <p>
+                  Progress often becomes visible only after we look back at what
+                  did not work.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">M</span> Maya Patel</span
+                  ><span>10-16</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Science"
+              data-title="The hidden life of trees around us"
+              data-popularity="96"
+              data-date="2026-10-12"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80"
+                  alt=""
+                  loading="lazy"
+                /><span class="image-index">NOCTRA JOURNAL</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="hidden-life-of-trees"
+                  aria-label="Bookmark The hidden life of trees around us"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>SCIENCE</span><span>6 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="hidden-life-of-trees"
+                  >
+                    The hidden life of trees around us
+                  </button>
+                </h3>
+                <p>
+                  A tree is part of a wider habitat, not simply a feature of the
+                  landscape.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">A</span> Ava Morgan</span
+                  ><span>10-12</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Culture"
+              data-title="Designing spaces that work for everyone"
+              data-popularity="90"
+              data-date="2026-10-08"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80"
+                  alt=""
+                  loading="lazy"
+                /><span class="image-index">NOCTRA JOURNAL</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="designing-for-everyone"
+                  aria-label="Bookmark Designing spaces that work for everyone"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>CULTURE</span><span>5 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="designing-for-everyone"
+                  >
+                    Designing spaces that work for everyone
+                  </button>
+                </h3>
+                <p>
+                  Inclusive design begins by noticing that people experience the
+                  same place in different ways.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">D</span> Daniel Kim</span
+                  ><span>10-08</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Lifestyle"
+              data-title="Food waste: the impact of small everyday choices"
+              data-popularity="87"
+              data-date="2026-10-04"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80"
+                  alt=""
+                  loading="lazy"
+                /><span class="image-index">NOCTRA JOURNAL</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="food-waste-small-choices"
+                  aria-label="Bookmark Food waste: the impact of small everyday choices"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>LIFESTYLE</span><span>5 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="food-waste-small-choices"
+                  >
+                    Food waste: the impact of small everyday choices
+                  </button>
+                </h3>
+                <p>
+                  Planning, storing and sharing food thoughtfully can reduce
+                  avoidable waste.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">N</span> Noah Williams</span
+                  ><span>10-04</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-category="Science"
+              data-title="Maps that tell stories beyond directions"
+              data-popularity="82"
+              data-date="2026-09-30"
+            >
+              <div class="article-image-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1524666041070-9fc7f9f5b267?auto=format&fit=crop&w=900&q=80"
+                  alt=""
+                  loading="lazy"
+                /><span class="image-index">NOCTRA JOURNAL</span
+                ><button
+                  class="bookmark-button"
+                  data-bookmark="maps-that-tell-stories"
+                  aria-label="Bookmark Maps that tell stories beyond directions"
+                >
+                  ♧
+                </button>
+              </div>
+              <div class="article-card-body">
+                <div class="article-label">
+                  <span>SCIENCE</span><span>4 MIN READ</span>
+                </div>
+                <h3>
+                  <button
+                    class="article-title-button"
+                    data-open-article="maps-that-tell-stories"
+                  >
+                    Maps that tell stories beyond directions
+                  </button>
+                </h3>
+                <p>
+                  A map can reveal patterns about a place that are difficult to
+                  notice from a single viewpoint.
+                </p>
+                <div class="article-card-footer">
+                  <span class="author"
+                    ><span class="author-avatar">M</span> Maya Patel</span
+                  ><span>09-30</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <article
+            class="article-card"
+            data-category="Culture"
+            data-title="small museums, big stories"
+            data-popularity="87"
+            data-date="2026-11-28"
           >
-        </div>
-        <img
-          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80"
-          alt="Mountain lake surrounded by hills"
-        />
-      </section>
-
-      <section class="categories" id="categories">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">BROWSE TOPICS</p>
-            <h2>Explore categories</h2>
+            <div class="article-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=900&q=80"
+                alt="Editorial photograph for Small museums, big stories"
+                loading="lazy"
+              /><span class="image-index">NOCTRA JOURNAL</span
+              ><button
+                class="bookmark-button"
+                data-bookmark="small-museums-big-stories"
+                aria-label="Bookmark Small museums, big stories"
+              >
+                ♧
+              </button>
+            </div>
+            <div class="article-card-body">
+              <div class="article-label">
+                <span>CULTURE</span><span>5 MIN READ</span>
+              </div>
+              <h3>
+                <button
+                  class="article-title-button"
+                  data-open-article="small-museums-big-stories"
+                >
+                  Small museums, big stories
+                </button>
+              </h3>
+              <p>
+                A small museum can preserve the details that make a place feel
+                unique.
+              </p>
+              <div class="article-card-footer">
+                <span class="author"
+                  ><span class="author-avatar">N</span> Nina Brooks</span
+                ><span>Nov 28</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="article-card"
+            data-category="Lifestyle"
+            data-title="the return of repair culture"
+            data-popularity="94"
+            data-date="2026-11-25"
+          >
+            <div class="article-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80"
+                alt="Editorial photograph for The return of repair culture"
+                loading="lazy"
+              /><span class="image-index">NOCTRA JOURNAL</span
+              ><button
+                class="bookmark-button"
+                data-bookmark="repair-culture"
+                aria-label="Bookmark The return of repair culture"
+              >
+                ♧
+              </button>
+            </div>
+            <div class="article-card-body">
+              <div class="article-label">
+                <span>LIFESTYLE</span><span>6 MIN READ</span>
+              </div>
+              <h3>
+                <button
+                  class="article-title-button"
+                  data-open-article="repair-culture"
+                >
+                  The return of repair culture
+                </button>
+              </h3>
+              <p>
+                Fixing everyday objects can save resources and reconnect us with
+                how things are made.
+              </p>
+              <div class="article-card-footer">
+                <span class="author"
+                  ><span class="author-avatar">A</span> Arjun Mehta</span
+                ><span>Nov 25</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="article-card"
+            data-category="Science"
+            data-title="the sound of cities"
+            data-popularity="95"
+            data-date="2026-11-22"
+          >
+            <div class="article-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80"
+                alt="Editorial photograph for The sound of cities"
+                loading="lazy"
+              /><span class="image-index">NOCTRA JOURNAL</span
+              ><button
+                class="bookmark-button"
+                data-bookmark="sound-of-cities"
+                aria-label="Bookmark The sound of cities"
+              >
+                ♧
+              </button>
+            </div>
+            <div class="article-card-body">
+              <div class="article-label">
+                <span>SCIENCE</span><span>5 MIN READ</span>
+              </div>
+              <h3>
+                <button
+                  class="article-title-button"
+                  data-open-article="sound-of-cities"
+                >
+                  The sound of cities
+                </button>
+              </h3>
+              <p>
+                The sounds around us reveal how a city is designed and how
+                people experience it.
+              </p>
+              <div class="article-card-footer">
+                <span class="author"
+                  ><span class="author-avatar">L</span> Leah Carter</span
+                ><span>Nov 22</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="article-card"
+            data-category="Lifestyle"
+            data-title="simple ways to make homes more water-wise"
+            data-popularity="96"
+            data-date="2026-11-19"
+          >
+            <div class="article-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=900&q=80"
+                alt="Editorial photograph for Simple ways to make homes more water-wise"
+                loading="lazy"
+              /><span class="image-index">NOCTRA JOURNAL</span
+              ><button
+                class="bookmark-button"
+                data-bookmark="water-wise-homes"
+                aria-label="Bookmark Simple ways to make homes more water-wise"
+              >
+                ♧
+              </button>
+            </div>
+            <div class="article-card-body">
+              <div class="article-label">
+                <span>LIFESTYLE</span><span>4 MIN READ</span>
+              </div>
+              <h3>
+                <button
+                  class="article-title-button"
+                  data-open-article="water-wise-homes"
+                >
+                  Simple ways to make homes more water-wise
+                </button>
+              </h3>
+              <p>
+                Everyday choices at home can help reduce unnecessary water use.
+              </p>
+              <div class="article-card-footer">
+                <span class="author"
+                  ><span class="author-avatar">N</span> Noah Williams</span
+                ><span>Nov 19</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="article-card"
+            data-category="Culture"
+            data-title="the craft of asking better questions"
+            data-popularity="85"
+            data-date="2026-11-16"
+          >
+            <div class="article-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1455390582262-044c132e3a86?auto=format&fit=crop&w=900&q=80"
+                alt="Editorial photograph for The craft of asking better questions"
+                loading="lazy"
+              /><span class="image-index">NOCTRA JOURNAL</span
+              ><button
+                class="bookmark-button"
+                data-bookmark="asking-better-questions"
+                aria-label="Bookmark The craft of asking better questions"
+              >
+                ♧
+              </button>
+            </div>
+            <div class="article-card-body">
+              <div class="article-label">
+                <span>CULTURE</span><span>5 MIN READ</span>
+              </div>
+              <h3>
+                <button
+                  class="article-title-button"
+                  data-open-article="asking-better-questions"
+                >
+                  The craft of asking better questions
+                </button>
+              </h3>
+              <p>
+                A thoughtful question can open a conversation and lead to a
+                clearer answer.
+              </p>
+              <div class="article-card-footer">
+                <span class="author"
+                  ><span class="author-avatar">M</span> Maya Patel</span
+                ><span>Nov 16</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="article-card"
+            data-category="Culture"
+            data-title="how libraries are changing with the times"
+            data-popularity="81"
+            data-date="2026-11-13"
+          >
+            <div class="article-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80"
+                alt="Editorial photograph for How libraries are changing with the times"
+                loading="lazy"
+              /><span class="image-index">NOCTRA JOURNAL</span
+              ><button
+                class="bookmark-button"
+                data-bookmark="future-of-libraries"
+                aria-label="Bookmark How libraries are changing with the times"
+              >
+                ♧
+              </button>
+            </div>
+            <div class="article-card-body">
+              <div class="article-label">
+                <span>CULTURE</span><span>6 MIN READ</span>
+              </div>
+              <h3>
+                <button
+                  class="article-title-button"
+                  data-open-article="future-of-libraries"
+                >
+                  How libraries are changing with the times
+                </button>
+              </h3>
+              <p>
+                Modern libraries combine books with welcoming spaces, digital
+                access and community learning.
+              </p>
+              <div class="article-card-footer">
+                <span class="author"
+                  ><span class="author-avatar">E</span> Ethan Brooks</span
+                ><span>Nov 13</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="article-card"
+            data-category="Science"
+            data-title="patterns hidden in the night sky"
+            data-popularity="87"
+            data-date="2026-11-10"
+          >
+            <div class="article-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80"
+                alt="Editorial photograph for Patterns hidden in the night sky"
+                loading="lazy"
+              /><span class="image-index">NOCTRA JOURNAL</span
+              ><button
+                class="bookmark-button"
+                data-bookmark="patterns-in-the-night-sky"
+                aria-label="Bookmark Patterns hidden in the night sky"
+              >
+                ♧
+              </button>
+            </div>
+            <div class="article-card-body">
+              <div class="article-label">
+                <span>SCIENCE</span><span>5 MIN READ</span>
+              </div>
+              <h3>
+                <button
+                  class="article-title-button"
+                  data-open-article="patterns-in-the-night-sky"
+                >
+                  Patterns hidden in the night sky
+                </button>
+              </h3>
+              <p>
+                Learning a few constellations makes looking at the night sky
+                more rewarding.
+              </p>
+              <div class="article-card-footer">
+                <span class="author"
+                  ><span class="author-avatar">M</span> Maya Patel</span
+                ><span>Nov 10</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="article-card"
+            data-category="Lifestyle"
+            data-title="small steps toward better focus"
+            data-popularity="89"
+            data-date="2026-11-07"
+          >
+            <div class="article-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
+                alt="Editorial photograph for Small steps toward better focus"
+                loading="lazy"
+              /><span class="image-index">NOCTRA JOURNAL</span
+              ><button
+                class="bookmark-button"
+                data-bookmark="small-steps-to-better-focus"
+                aria-label="Bookmark Small steps toward better focus"
+              >
+                ♧
+              </button>
+            </div>
+            <div class="article-card-body">
+              <div class="article-label">
+                <span>LIFESTYLE</span><span>4 MIN READ</span>
+              </div>
+              <h3>
+                <button
+                  class="article-title-button"
+                  data-open-article="small-steps-to-better-focus"
+                >
+                  Small steps toward better focus
+                </button>
+              </h3>
+              <p>
+                A focused session often begins with a clear next step, not a
+                perfect plan.
+              </p>
+              <div class="article-card-footer">
+                <span class="author"
+                  ><span class="author-avatar">P</span> Priya Sharma</span
+                ><span>Nov 07</span>
+              </div>
+            </div>
+          </article>
+          <div class="empty-state hidden" id="empty-state">
+            <span>⌕</span>
+            <h3>No stories found</h3>
+            <p>Try another search term or category.</p>
+            <button class="button button-outline" id="empty-reset">
+              Reset filters
+            </button>
           </div>
-        </div>
-        <div class="category-buttons">
-          <button class="category-button selected" data-category="All">
-            All
-          </button>
-          <button class="category-button" data-category="Technology">
-            Technology
-          </button>
-          <button class="category-button" data-category="AI">AI</button>
-          <button class="category-button" data-category="Science">
-            Science
-          </button>
-          <button class="category-button" data-category="Culture">
-            Culture
-          </button>
-          <button class="category-button" data-category="Lifestyle">
-            Lifestyle
-          </button>
-        </div>
-      </section>
-
-      <section class="stories" id="stories">
-        <div class="stories-heading">
-          <div>
-            <p class="eyebrow">LATEST FROM THE COMMUNITY</p>
-            <h2>Recent stories</h2>
+          <div class="load-more-wrap">
+            <button class="button button-outline" id="load-more">
+              Load more stories <span>↓</span>
+            </button>
+            <p>You're reading the latest from NOCTRA.</p>
           </div>
-          <input
-            id="search-input"
-            type="search"
-            placeholder="Search blogs..."
-            aria-label="Search blogs"
-          />
-        </div>
-        <p id="result-message" class="result-message">Showing all stories</p>
-        <div id="blog-list" class="blog-grid"></div>
-        <p id="empty-message" class="empty-message" hidden>
-          No stories found. Try another search or category.
-        </p>
-      </section>
+        </section>
 
-      <section class="about" id="about">
-        <p class="eyebrow">ABOUT NOCTRA</p>
-        <h2>Curiosity brings ideas together.</h2>
-        <p>
-          NOCTRA is a student-made blog website where readers can explore
-          different topics and publish their own posts. This project is built
-          using HTML, CSS and JavaScript.
-        </p>
-      </section>
-    </main>
+        <section class="membership-banner" id="membership">
+          <div class="membership-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <span class="membership-star">✳</span
+            ><span class="membership-word">N<span>+</span></span>
+          </div>
+          <div class="membership-copy">
+            <span class="section-kicker">A LITTLE MORE NOCTRA</span>
+            <h2>For the endlessly curious.</h2>
+            <p>
+              Go deeper with member-only essays, curated reading lists, and a
+              quieter reading experience.
+            </p>
+            <div class="membership-benefits">
+              <span>✓ Members-only stories</span
+              ><span>✓ Curated collections</span
+              ><span>✓ Support independent writing</span>
+            </div>
+          </div>
+          <div class="membership-cta">
+            <span class="from-price">MEMBERSHIP FROM</span>
+            <div class="price-display">₹19<span>/month</span></div>
+            <a class="button button-light" href="#plans"
+              >Explore membership <span>↗</span></a
+            ><small>Cancel anytime · Terms apply</small>
+          </div>
+        </section>
 
-    <footer>
-      <a class="logo" href="#">NOCTRA<span>.</span></a>
-      <p>Made by our team · 2026</p>
-    </footer>
+        <section class="plans-section" id="plans">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">CHOOSE YOUR EXPERIENCE</span>
+              <h2>Membership, your way.</h2>
+            </div>
+            <span class="section-side-note">DEMO PRICING · INR</span>
+          </div>
+          <div class="plan-grid">
+            <article class="plan-card">
+              <div class="plan-top">
+                <span class="plan-icon">○</span
+                ><span class="plan-label">THE START</span>
+              </div>
+              <h3>Free Reader</h3>
+              <p class="plan-description">
+                A thoughtful place to start exploring.
+              </p>
+              <div class="plan-price">₹0<span>/ forever</span></div>
+              <ul>
+                <li>Access to public stories</li>
+                <li>Save your reading list on this device</li>
+                <li>Weekly newsletter option</li>
+                <li class="muted-feature">Member-only essays</li>
+              </ul>
+              <button
+                class="button button-outline plan-button"
+                data-plan="free"
+              >
+                Continue for free
+              </button>
+            </article>
+            <article class="plan-card featured-plan">
+              <div class="popular-ribbon">MOST LOVED</div>
+              <div class="plan-top">
+                <span class="plan-icon">✧</span
+                ><span class="plan-label">THE DEEPER DIVE</span>
+              </div>
+              <h3>NOCTRA Plus</h3>
+              <p class="plan-description">
+                For readers who want to go beyond the surface.
+              </p>
+              <div class="plan-price">₹19<span>/ month</span></div>
+              <p class="billing-note">Monthly membership · INR</p>
+              <ul>
+                <li>Everything in Free</li>
+                <li>Exclusive member-only stories</li>
+                <li>Curated reading collections</li>
+                <li>Early access to selected essays</li>
+                <li>Support independent creators</li>
+              </ul>
+              <button class="button button-light plan-button" data-plan="plus">
+                Choose Plus <span>↗</span></button
+              ><small class="plan-disclaimer"
+                >Demo checkout only until payment setup is connected.</small
+              >
+            </article>
+            <article class="plan-card">
+              <div class="plan-top">
+                <span class="plan-icon">✺</span
+                ><span class="plan-label">THE PATRON</span>
+              </div>
+              <h3>Founder's Circle</h3>
+              <p class="plan-description">
+                For people who want to help NOCTRA grow.
+              </p>
+              <div class="plan-price">₹2,499<span>/ year</span></div>
+              <ul>
+                <li>Everything in Plus</li>
+                <li>Patron supporter badge</li>
+                <li>Quarterly editor's note</li>
+                <li>Help shape future topics</li>
+              </ul>
+              <button
+                class="button button-outline plan-button"
+                data-plan="patron"
+              >
+                Join the circle</button
+              ><small class="plan-disclaimer"
+                >Demo checkout only until payment setup is connected.</small
+              >
+            </article>
+          </div>
+        </section>
 
-    <dialog id="write-dialog">
-      <form id="blog-form">
-        <div class="dialog-heading">
-          <div>
-            <p class="eyebrow">COMMUNITY</p>
-            <h2>Write a blog</h2>
+        <section class="newsletter-section" id="newsletter">
+          <div class="newsletter-mark">N<span>.</span></div>
+          <div class="newsletter-copy">
+            <span class="section-kicker">THE WEEKLY LETTER</span>
+            <h2>Good ideas, delivered quietly.</h2>
+            <p>
+              A considered selection of stories and perspectives. One email a
+              week, no noise.
+            </p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form">
+            <label for="newsletter-email" class="sr-only"
+              >Your email address</label
+            ><input
+              id="newsletter-email"
+              type="email"
+              placeholder="Your email address"
+              required
+            /><button type="submit" aria-label="Subscribe to newsletter">
+              →</button
+            ><small id="newsletter-message"
+              >By subscribing, you agree to our privacy policy.</small
+            >
+          </form>
+        </section>
+      </main>
+
+      <aside class="right-rail" aria-label="Your reading dashboard">
+        <section class="side-panel profile-panel">
+          <div class="side-profile-head">
+            <span class="avatar side-avatar">N</span>
+            <div>
+              <strong id="side-profile-name">Welcome, reader</strong
+              ><small id="side-profile-email">Your personal reading space</small
+              ><span class="member-pill" id="side-member-pill"
+                >FREE READER</span
+              >
+            </div>
+            <button
+              class="icon-button mini-settings"
+              id="open-settings"
+              aria-label="Account settings"
+            >
+              ⚙
+            </button>
+          </div>
+          <div class="side-panel-divider"></div>
+          <button class="side-action" id="side-profile-action">
+            <span>♙</span> My profile <span class="action-arrow">›</span>
+          </button>
+          <button class="side-action" id="side-reading-list">
+            <span>♧</span> Reading list
+            <span class="side-number" id="side-bookmark-count">0</span>
+          </button>
+          <button class="side-action" id="side-history">
+            <span>◷</span> Reading history <span class="action-arrow">›</span>
+          </button>
+          <div class="last-login-line">
+            ◷ <span id="side-last-login">Last login: guest session</span>
           </div>
           <button
-            type="button"
-            class="close-button"
-            id="close-dialog"
-            aria-label="Close"
+            class="button button-dark-outline side-signin"
+            id="side-signin"
           >
-            ×
+            Sign in / create account
           </button>
-        </div>
-        <label for="author">Your name</label>
-        <input
-          id="author"
-          type="text"
-          maxlength="40"
-          placeholder="Enter your name"
-          required
-        />
-        <label for="title">Blog title</label>
-        <input
-          id="title"
-          type="text"
-          maxlength="90"
-          placeholder="Enter a title"
-          required
-        />
-        <label for="category">Category</label>
-        <select id="category">
-          <option>Technology</option>
-          <option>AI</option>
-          <option>Science</option>
-          <option>Culture</option>
-          <option>Lifestyle</option>
-        </select>
-        <label for="summary">Short description</label>
-        <textarea
-          id="summary"
-          rows="2"
-          maxlength="200"
-          placeholder="Write a short description"
-          required
-        ></textarea>
-        <label for="body">Blog content</label>
-        <textarea
-          id="body"
-          rows="6"
-          placeholder="Write your blog here..."
-          required
-        ></textarea>
-        <p class="form-note">
-          Your post is saved in this browser only. It will not appear on other
-          devices.
-        </p>
-        <button class="primary-button submit-button" type="submit">
-          Publish blog
-        </button>
-      </form>
-    </dialog>
+        </section>
+        <section class="side-panel newsletter-side">
+          <div class="panel-title-row">
+            <span class="panel-icon">✉</span>
+            <div>
+              <h3>Stay in the loop</h3>
+              <p>Fresh ideas, delivered weekly.</p>
+            </div>
+          </div>
+          <form id="side-newsletter-form" class="side-email-form">
+            <label for="side-newsletter-email" class="sr-only"
+              >Email address</label
+            ><input
+              id="side-newsletter-email"
+              type="email"
+              placeholder="Your email address"
+              required
+            /><button aria-label="Subscribe">→</button>
+          </form>
+          <small id="side-newsletter-message"
+            >No spam. Just good stories.</small
+          >
+        </section>
+        <section class="side-panel trending-panel">
+          <div class="panel-heading">
+            <span class="panel-icon">↗</span>
+            <h3>Trending now</h3>
+            <span class="live-tag">LIVE LIST</span>
+          </div>
+          <button class="trending-item" data-open-article="ai-creativity">
+            <span class="trend-number">01</span
+            ><img
+              src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=150&q=70"
+              alt=""
+              loading="lazy"
+            /><span class="trend-title"
+              >Will AI replace human creativity?<small>7 min read</small></span
+            ><span class="trend-arrow">↗</span>
+          </button>
+          <button class="trending-item" data-open-article="city-future">
+            <span class="trend-number">02</span
+            ><img
+              src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=150&q=70"
+              alt=""
+              loading="lazy"
+            /><span class="trend-title"
+              >The next era of cities<small>6 min read</small></span
+            ><span class="trend-arrow">↗</span>
+          </button>
+          <button class="trending-item" data-open-article="digital-minimalism">
+            <span class="trend-number">03</span
+            ><img
+              src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=150&q=70"
+              alt=""
+              loading="lazy"
+            /><span class="trend-title"
+              >The power of digital minimalism<small>5 min read</small></span
+            ><span class="trend-arrow">↗</span>
+          </button>
+          <button class="trending-item" data-open-article="ocean-knows">
+            <span class="trend-number">04</span
+            ><img
+              src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=150&q=70"
+              alt=""
+              loading="lazy"
+            /><span class="trend-title"
+              >What the ocean knows<small>8 min read</small></span
+            ><span class="trend-arrow">↗</span>
+          </button>
+        </section>
+        <section class="side-panel tags-panel">
+          <div class="panel-heading">
+            <span class="panel-icon">⌁</span>
+            <h3>Popular tags</h3>
+          </div>
+          <div class="tag-cloud">
+            <button data-category="Technology">Technology</button
+            ><button data-category="AI">AI & Future</button
+            ><button data-category="Science">Science</button
+            ><button data-category="Culture">Culture</button
+            ><button data-category="Lifestyle">Lifestyle</button
+            ><button data-category="All">Digital life</button>
+          </div>
+        </section>
+        <section class="quote-panel">
+          <span>“</span>
+          <blockquote>Curiosity is a quiet kind of courage.</blockquote>
+          <small>THE NOCTRA PRINCIPLE</small>
+        </section>
+      </aside>
+    </div>
 
-    <dialog id="read-dialog">
-      <div class="read-content">
-        <button
-          type="button"
-          class="close-button"
-          id="close-read"
-          aria-label="Close"
-        >
-          ×
+    <footer class="site-footer" id="about">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="wordmark" href="#"
+            >NOCTRA<span class="wordmark-dot">.</span></a
+          >
+          <p>Ideas. People. A better tomorrow.</p>
+          <div class="footer-socials">
+            <a
+              href="https://www.instagram.com/i.dip_xnshu/?__pwa=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Instagram profile"
+              title="Instagram"
+              >ig</a
+            >
+            <a
+              href="https://www.youtube.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open YouTube"
+              title="YouTube"
+              >▶</a
+            >
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open LinkedIn"
+              title="LinkedIn"
+              >in</a
+            >
+          </div>
+        </div>
+        <div class="footer-column">
+          <strong>EXPLORE</strong><a href="#latest">Latest stories</a
+          ><a href="#categories">Categories</a
+          ><a href="#membership">NOCTRA Plus</a>
+        </div>
+        <div class="footer-column">
+          <strong>NOCTRA</strong><a href="#about">Our story</a
+          ><a href="#newsletter">Newsletter</a><a href="#about">Contact</a>
+        </div>
+        <div class="footer-column">
+          <strong>THE DETAILS</strong><a href="#about">Privacy policy</a
+          ><a href="#about">Terms of use</a><a href="#about">Accessibility</a>
+        </div>
+        <div class="footer-note">
+          <span class="footer-orbit">N.</span>
+          <p>Stay curious.<br />Keep looking closer.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NOCTRA. A concept publication.</span
+        ><span>Made for curious minds <span class="footer-heart">✳</span></span
+        ><button id="back-to-top">Back to top ↑</button>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="article-modal">
+      <form method="dialog">
+        <button class="modal-close" aria-label="Close article">×</button>
+      </form>
+      <div class="modal-content" id="article-modal-content"></div>
+    </dialog>
+    <dialog class="modal small-modal" id="auth-modal">
+      <form method="dialog">
+        <button class="modal-close" aria-label="Close">×</button>
+      </form>
+      <div class="modal-content">
+        <span class="section-kicker">YOUR NOCTRA</span>
+        <h2 id="auth-title">Welcome back.</h2>
+        <p class="modal-intro">
+          Sign in to personalise your reading experience.
+        </p>
+        <form id="auth-form" class="stacked-form">
+          <label for="auth-name" id="auth-name-label" class="hidden"
+            >Display name</label
+          ><input
+            id="auth-name"
+            class="hidden"
+            type="text"
+            placeholder="Your name"
+          /><label for="auth-email">Email address</label
+          ><input
+            id="auth-email"
+            type="email"
+            placeholder="you@example.com"
+            required
+          /><button
+            class="button button-dark full-width"
+            type="submit"
+            id="auth-submit"
+          >
+            Continue as demo reader
+          </button>
+          <p class="form-note">
+            College-project demo only. This form does not create a secure online
+            account.
+          </p>
+        </form>
+        <button class="text-button auth-switch" id="auth-switch">
+          New here? Create a demo profile
         </button>
-        <p id="read-category" class="eyebrow"></p>
-        <h2 id="read-title"></h2>
-        <p id="read-byline" class="read-byline"></p>
-        <p id="read-summary" class="read-summary"></p>
-        <div id="read-body" class="read-body"></div>
       </div>
     </dialog>
-    <div id="message" class="message" role="status"></div>
+    <dialog class="modal small-modal checkout-modal" id="checkout-modal">
+      <form method="dialog">
+        <button class="modal-close" aria-label="Close checkout">×</button>
+      </form>
+      <div class="modal-content checkout-content">
+        <span class="section-kicker">MEMBERSHIP CHECKOUT</span>
+        <h2 id="checkout-title">Join NOCTRA Plus.</h2>
+        <p class="modal-intro" id="checkout-description">
+          More thoughtful stories, more ways to explore.
+        </p>
+        <div class="checkout-summary">
+          <span id="checkout-plan-name">NOCTRA Plus</span
+          ><strong id="checkout-price">₹19 / month</strong>
+        </div>
+        <div class="checkout-summary">
+          <span>Paying to</span><strong>Parashar's Zoining</strong>
+        </div>
+        <p class="form-note">UPI ID: <strong>9306706832-2@ybl</strong></p>
+
+        <div id="payment-method-area">
+          <div
+            class="payment-method-tabs"
+            role="tablist"
+            aria-label="Payment method"
+          >
+            <button
+              type="button"
+              class="payment-tab active"
+              data-method="upi"
+              role="tab"
+              aria-selected="true"
+            >
+              UPI apps
+            </button>
+            <button
+              type="button"
+              class="payment-tab"
+              data-method="qr"
+              role="tab"
+              aria-selected="false"
+            >
+              Scan QR
+            </button>
+            <button
+              type="button"
+              class="payment-tab"
+              data-method="bank"
+              role="tab"
+              aria-selected="false"
+            >
+              Net banking
+            </button>
+            <button
+              type="button"
+              class="payment-tab"
+              data-method="card"
+              role="tab"
+              aria-selected="false"
+            >
+              Cards
+            </button>
+          </div>
+          <section class="payment-panel" data-panel="upi">
+            <h3>Pay with a UPI app</h3>
+            <p>
+              On a phone with a UPI app installed, use the button below. Your
+              device may show an app chooser; this website cannot force a
+              specific app to open on every device.
+            </p>
+            <a
+              class="button button-dark full-width"
+              id="upi-payment-link"
+              href="#"
+              rel="noopener"
+              >Open UPI app ↗</a
+            >
+            <div class="upi-brand-row">
+              <span>PhonePe</span><span>Google Pay</span><span>Paytm</span
+              ><span>BHIM</span>
+            </div>
+            <button
+              class="button button-outline full-width"
+              id="copy-upi-id"
+              type="button"
+            >
+              Copy UPI ID
+            </button>
+          </section>
+          <section class="payment-panel hidden" data-panel="qr">
+            <h3>Scan and pay</h3>
+            <p>
+              Open PhonePe, Google Pay, Paytm, or another UPI app on your phone
+              and scan this QR code.
+            </p>
+            <div class="qr-frame">
+              <img
+                id="upi-qr-image"
+                alt="UPI payment QR code"
+                width="220"
+                height="220"
+              /><span id="qr-loading">Loading QR code…</span>
+            </div>
+            <p class="qr-payee">
+              Pay <strong id="qr-amount">₹19.00</strong> to
+              <strong>Parashar's Zoining</strong>
+            </p>
+            <button
+              class="button button-outline full-width"
+              id="copy-upi-id-qr"
+              type="button"
+            >
+              Copy UPI ID instead
+            </button>
+          </section>
+          <section class="payment-panel hidden" data-panel="bank">
+            <h3>Net banking</h3>
+            <div class="method-unavailable">
+              <strong>Bank selection isn't connected yet</strong>
+              <p>
+                Net banking must be enabled through a payment gateway. This demo
+                cannot securely collect bank details or start a bank checkout.
+              </p>
+            </div>
+          </section>
+          <section class="payment-panel hidden" data-panel="card">
+            <h3>Credit or debit card</h3>
+            <div class="method-unavailable">
+              <strong>Card checkout isn't connected yet</strong>
+              <p>
+                Card payments require a payment provider. Do not enter card
+                details on this demo website.
+              </p>
+            </div>
+          </section>
+        </div>
+        <button
+          class="button button-dark full-width payment-done-button"
+          id="payment-done"
+          type="button"
+        >
+          PAYMENT DONE
+        </button>
+        <p
+          class="payment-status-note"
+          id="payment-status-note"
+          aria-live="polite"
+        >
+          After paying, select PAYMENT DONE to request a transaction check. This
+          demo cannot verify UPI transactions.
+        </p>
+        <div class="demo-notice">
+          <span>ⓘ</span>
+          <p>
+            <strong>Payment verification required</strong><br />This is a
+            front-end demo. Opening a UPI app or scanning the QR does not notify
+            this website that payment succeeded. Membership stays locked until a
+            real payment provider and server-side verification are connected.
+          </p>
+        </div>
+        <button
+          class="button button-outline full-width"
+          id="payment-help"
+          type="button"
+        >
+          I completed payment — what next?
+        </button>
+        <button
+          class="button button-dark full-width hidden"
+          id="confirm-demo-subscription"
+          type="button"
+        >
+          Continue as Free Reader
+        </button>
+        <p class="form-note">
+          Before paying, check the payee and amount in your UPI app. Never share
+          your UPI PIN or OTP with this website.
+        </p>
+        <section
+          class="payment-result hidden"
+          id="payment-result"
+          aria-live="polite"
+        >
+          <div class="result-check">✓</div>
+          <h3>Payment not yet verified</h3>
+          <p>
+            This demo cannot confirm a transaction or activate Plus. Keep your
+            UPI reference ID and verify the payment with the owner through a
+            trusted process.
+          </p>
+          <button
+            class="button button-outline full-width"
+            id="back-to-payment-options"
+            type="button"
+          >
+            Back to payment options
+          </button>
+        </section>
+      </div>
+    </dialog>
+    <dialog class="modal" id="blog-editor-modal">
+      <form method="dialog">
+        <button class="modal-close" aria-label="Close editor">×</button>
+      </form>
+      <div class="modal-content blog-editor-content">
+        <span class="section-kicker">THE NOCTRA JOURNAL</span>
+        <h2 id="editor-heading">Write your story.</h2>
+        <p class="modal-intro">
+          Create an original article. Your draft is saved on this browser in
+          this prototype.
+        </p>
+        <form id="blog-editor-form" class="stacked-form">
+          <label for="blog-title">Story title</label
+          ><input
+            id="blog-title"
+            maxlength="100"
+            required
+            placeholder="Give your story a title"
+          />
+          <label for="blog-subtitle">Subtitle</label
+          ><input
+            id="blog-subtitle"
+            maxlength="180"
+            placeholder="A short introduction"
+          />
+          <label for="blog-category">Category</label
+          ><select id="blog-category">
+            <option>Technology</option>
+            <option>AI</option>
+            <option>Science</option>
+            <option>Lifestyle</option>
+            <option>Culture</option>
+            <option>Creativity</option>
+          </select>
+          <label for="blog-image">Cover image URL (optional)</label
+          ><input id="blog-image" type="url" placeholder="https://..." />
+          <label for="blog-content">Article content</label
+          ><textarea
+            id="blog-content"
+            rows="9"
+            minlength="40"
+            required
+            placeholder="Start writing your story..."
+          ></textarea>
+          <div class="editor-actions">
+            <button
+              class="button button-outline"
+              id="save-blog-draft"
+              type="button"
+            >
+              Save draft</button
+            ><button class="button button-dark" type="submit">
+              Publish story
+            </button>
+          </div>
+          <p class="form-note" id="editor-message">
+            Publishing makes your story visible in this browser's NOCTRA feed.
+            Multi-device publishing needs a hosted database and secure accounts.
+          </p>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="modal small-modal" id="notice-modal">
+      <form method="dialog">
+        <button class="modal-close" aria-label="Close">×</button>
+      </form>
+      <div class="modal-content">
+        <span class="section-kicker">NOCTRA</span>
+        <h2 id="notice-title">Your reading space.</h2>
+        <p id="notice-body" class="modal-intro"></p>
+        <button class="button button-dark full-width" id="notice-ok">
+          Got it
+        </button>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
